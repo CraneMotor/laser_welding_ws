@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+<xacro:macro name="table" params="parent_link" >
+  <xacro:property name="table_mass" value="3"/>  <!-- пусть будет, почему бы и нет -->
+
+    <link name="table_link">
+      <visual>
+        <geometry>
+         <box size="1.5 0.8 0.9"/>  <!-- 1500мм x 800мм x 900мм -->
+        </geometry>
+        <material name="Gray_room"/>
+         <origin xyz="0 0 0.45" rpy="0 0 0"/>
+      </visual>
+      <collision>
+        <geometry>
+          <box size="1.5 0.8 0.9"/>  <!-- 1500мм x 800мм x 900мм -->
+        </geometry>
+        <material name="Gray_room"/>
+        <origin xyz="0 0 0.45" rpy="0 0 0"/>
+      </collision>
+      <xacro:default_inertial mass="${table_mass}"/>
+    </link>
+</xacro:macro>
+</robot>
